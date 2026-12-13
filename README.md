@@ -70,9 +70,10 @@ CI gate. Nothing outside a temp directory is touched.
 
 ## Bring your own agent
 
-Use the read-only MCP server or export an audit to JSON for a reviewer you
-choose. The [learning-loop pilot](docs/learning-loop.md) turns a specific
-correctness blind spot into an offline regression check for maintainers.
+Use [the CLI agent workflow](docs/agent-discovery.md) to connect a local review
+adapter, collect new synthetic import-correctness candidates, and verify them
+offline before opening a contribution. The [one-case demo](docs/learning-loop.md)
+still works without an agent.
 
 ## Options
 
