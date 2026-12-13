@@ -210,12 +210,23 @@ function resolveAlias(
 ): SourceResolution | undefined {
   const config = sourceConfigForPath(context.configs, importerPath);
   if (config === undefined) return undefined;
-  // TypeScript selects an exact paths key before considering wildcard
-  // patterns, even if the wildcard target exists and the exact one does not.
-  const exact = config.aliases.find((alias) => !alias.wildcard && aliasPattern(alias) === specifier);
-  for (const alias of exact === undefined ? config.aliases : [exact]) {
+  // TypeScript selects one paths key: exact first, otherwise the matching
+  // wildcard with the longest prefix. Keep declaration order on equal
+  // prefixes, and never fall through to a broader key if the winner is missing.
+  let match: { alias: SafeSourceAlias; replacement: string; prefix: number } | undefined;
+  for (const alias of config.aliases) {
     const replacement = aliasMatch(alias, specifier);
     if (replacement === undefined) continue;
+    const pattern = aliasPattern(alias);
+    if (pattern === undefined) continue;
+    const prefix = pattern.indexOf("*");
+    if (prefix < 0 || match === undefined || prefix > match.prefix) {
+      match = { alias, replacement, prefix };
+    }
+    if (prefix < 0) break;
+  }
+  if (match !== undefined) {
+    const { alias, replacement } = match;
     const targetCandidates = aliasTargets(alias).flatMap((target) =>
       candidatePaths(config.basePath, target.replace("*", replacement), importerPath) ?? []
     );

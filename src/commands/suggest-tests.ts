@@ -9,7 +9,7 @@ export function createSuggestTestsCommand(): Command {
     .option("--base <ref>", "Compare against the merge base with this ref")
     .action(async (path: string, options: { base?: string }) => {
       try {
-        const { sourceImpact } = await scanCodebase({
+        const { sourceImpact, auditScope } = await scanCodebase({
           root: path, changed: true, runChecks: false, format: "json",
           timeoutMs: 5_000, failOn: "none",
           ...(options.base === undefined ? {} : { baseRef: options.base }),
@@ -17,7 +17,7 @@ export function createSuggestTestsCommand(): Command {
         if (sourceImpact === undefined) throw new Error("Missing source impact.");
         process.stdout.write(JSON.stringify({
           schemaVersion: 1,
-          ...suggestTests(sourceImpact),
+          ...suggestTests(sourceImpact, auditScope.changes),
           caveat: "Static JS/TS suggestions only; other tests may be affected. No tests were run.",
         }, null, 2) + "\n");
       } catch {

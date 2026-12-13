@@ -76,6 +76,8 @@ and deduplication are manual.
 
 `codebase-doctor suggest-tests . --base origin/main` shows conventional JS/TS
 test files reached by a changed source file, the static path connecting them,
-and directly changed tests. It never runs the tests. Use it as a shortlist,
+and directly changed tests that still exist. Changes to resolution configuration
+are listed explicitly and make the suggestions incomplete. The command never
+runs tests. Use it as a shortlist,
 not as justification to skip broader checks: dynamic imports, configuration
 and test registration can hide dependencies from the graph.

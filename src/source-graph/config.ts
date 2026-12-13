@@ -94,7 +94,8 @@ function createAliases(
     return [];
   }
   const aliases: SafeSourceAlias[] = [];
-  for (const pattern of Object.keys(entries).sort()) {
+  // Preserve declaration order for wildcard matches with equal prefix lengths.
+  for (const pattern of Object.keys(entries)) {
     const rawTargets = entries[pattern];
     if (
       !aliasIsSupported(pattern) ||
@@ -130,10 +131,13 @@ export function sourceConfigForPath(
   configs: readonly SourceAliasConfig[],
   sourcePath: string,
 ): SourceAliasConfig | undefined {
+  // Matching directories are ancestors of sourcePath, so depth determines
+  // proximity. "." is the repository root, not a one-component directory.
+  const depth = (directory: string): number =>
+    directory === "." ? 0 : directory.split("/").length;
   return [...configs]
     .filter(({ directory }) => inside(directory, sourcePath))
-    .sort((left, right) =>
-      right.directory.split("/").length - left.directory.split("/").length ||
+    .sort((left, right) => depth(right.directory) - depth(left.directory) ||
       left.path.localeCompare(right.path)
     )[0];
 }
