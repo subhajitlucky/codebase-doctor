@@ -68,6 +68,12 @@ fixture with a tracked secret and a broken import, audits the simulated agent
 edit with the real pipeline, prints the blast radius, and exits 1 to show the
 CI gate. Nothing outside a temp directory is touched.
 
+## Bring your own agent
+
+Use the read-only MCP server or export an audit to JSON for a reviewer you
+choose. The [learning-loop pilot](docs/learning-loop.md) turns a specific
+correctness blind spot into an offline regression check for maintainers.
+
 ## Options
 
 ```text
