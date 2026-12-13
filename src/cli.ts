@@ -3,6 +3,7 @@
 import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Command } from "commander";
+import { createAgentCommand } from "./commands/agent.js";
 import { createAuditCommand } from "./commands/audit.js";
 import { createBisectCommand } from "./commands/bisect.js";
 import { createDemoCommand } from "./commands/demo.js";
@@ -32,6 +33,7 @@ export function createProgram(): Command {
   program.addCommand(createAuditCommand());
   program.addCommand(createDemoCommand());
   program.addCommand(createLearnCommand());
+  program.addCommand(createAgentCommand());
   program.addCommand(createSuggestTestsCommand());
   program.addCommand(createShadowCommand());
   program.addCommand(createSwarmCommand());

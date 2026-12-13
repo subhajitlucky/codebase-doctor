@@ -110,5 +110,5 @@ For ordinary source-correctness issues, compare your agent's candidates
 against `audit_codebase` on the same revision and scope. Ask it to distinguish
 a confirmed miss from skipped coverage, and to propose a synthetic broken
 case plus a working control, not to upload a copy of the target repository.
-The [learning-loop pilot](learning-loop.md) provides an offline handoff for
-the first such case. PR creation remains an explicit contributor action.
+The [CLI agent workflow](agent-discovery.md) connects a local reviewer and
+verifies its synthetic cases offline. PR creation remains an explicit contributor action.
