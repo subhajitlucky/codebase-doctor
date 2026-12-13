@@ -210,7 +210,10 @@ function resolveAlias(
 ): SourceResolution | undefined {
   const config = sourceConfigForPath(context.configs, importerPath);
   if (config === undefined) return undefined;
-  for (const alias of config.aliases) {
+  // TypeScript selects an exact paths key before considering wildcard
+  // patterns, even if the wildcard target exists and the exact one does not.
+  const exact = config.aliases.find((alias) => !alias.wildcard && aliasPattern(alias) === specifier);
+  for (const alias of exact === undefined ? config.aliases : [exact]) {
     const replacement = aliasMatch(alias, specifier);
     if (replacement === undefined) continue;
     const targetCandidates = aliasTargets(alias).flatMap((target) =>

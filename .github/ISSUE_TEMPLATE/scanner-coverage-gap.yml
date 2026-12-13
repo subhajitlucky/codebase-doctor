@@ -1,0 +1,36 @@
+name: Scanner coverage gap
+description: Report an offline correctness blind spot using a small, synthetic example.
+title: "[Coverage gap]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Search existing issues first. This form is public. Do not post private code, repository paths, credentials, security vulnerabilities, or raw logs. See SECURITY.md for private security reporting."
+  - type: input
+    id: version
+    attributes:
+      label: Codebase Doctor version or commit
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scan scope
+      options:
+        - Full
+        - Changed
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Broken example and working control
+      description: "Use invented filenames and code written from scratch. Explain the expected behavior and observed coverage status or rule ID."
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Public sharing
+      options:
+        - label: "This example is synthetic and contains no confidential or security-sensitive material."
+          required: true

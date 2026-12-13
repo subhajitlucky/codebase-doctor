@@ -103,3 +103,12 @@ Code-compatible harness — this config works as-is:
 
 Zero findings under partial, skipped, or not-selected coverage is not a clean
 result — say so.
+
+## Report a scanner blind spot
+
+For ordinary source-correctness issues, compare your agent's candidates
+against `audit_codebase` on the same revision and scope. Ask it to distinguish
+a confirmed miss from skipped coverage, and to propose a synthetic broken
+case plus a working control, not to upload a copy of the target repository.
+The [learning-loop pilot](learning-loop.md) provides an offline handoff for
+the first such case. PR creation remains an explicit contributor action.
